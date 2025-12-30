@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NETFLIX</title>
+
+    <style>
+        :root {
+            --bg: #0b0b0b;
+            --bg2: #141414;
+            --text: #ffffff;
+            --muted: rgba(255, 255, 255, .75);
+            --netflix: #e50914;
+            --shadow: rgba(0, 0, 0, .55);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+            background: var(--bg);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* ===== NAVBAR ===== */
+        .nav {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 14px 22px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, .85), rgba(0, 0, 0, .2));
+            backdrop-filter: blur(8px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 800;
+            letter-spacing: .5px;
+        }
+
+        .brand .logo {
+            color: var(--netflix);
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .navlinks {
+            display: flex;
+            gap: 14px;
+            font-size: 14px;
+            color: var(--muted);
+        }
+
+        .navlinks a:hover {
+            color: #fff;
+        }
+
+        .search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-width: 220px;
+        }
+
+        .search input {
+            width: 100%;
+            padding: 10px 12px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(255, 255, 255, .06);
+            color: #fff;
+            outline: none;
+        }
+
+        .search input::placeholder {
+            color: rgba(255, 255, 255, .45);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            position: relative;
+            min-height: 58vh;
+            padding: 56px 22px 20px;
+            display: flex;
+            align-items: flex-end;
+            background:
+                radial-gradient(800px 500px at 20% 20%, rgba(229, 9, 20, .35), transparent 60%),
+                linear-gradient(to top, rgba(0, 0, 0, .92) 10%, rgba(0, 0, 0, .45) 55%, rgba(0, 0, 0, .15)),
+                url("img/cibub.jpg") center/cover no-repeat;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, .92), rgba(0, 0, 0, .25), rgba(0, 0, 0, .05));
+            pointer-events: none;
+        }
+
+        .heroContent {
+            position: relative;
+            z-index: 2;
+            max-width: 820px;
+        }
+
+        .heroTag {
+            display: inline-block;
+            font-size: 12px;
+            color: rgba(255, 255, 255, .85);
+            border: 1px solid rgba(255, 255, 255, .18);
+            padding: 6px 10px;
+            border-radius: 999px;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, .35);
+        }
+
+        .heroTitle {
+            margin: 0 0 10px;
+            font-size: clamp(28px, 4.6vw, 54px);
+            font-weight: 900;
+            letter-spacing: .3px;
+        }
+
+        .heroDesc {
+            margin: 0 0 16px;
+            color: rgba(255, 255, 255, .82);
+            line-height: 1.5;
+            max-width: 60ch;
+            font-size: 14.5px;
+        }
+
+        .heroActions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 14px;
+            border-radius: 10px;
+            font-weight: 700;
+            border: 1px solid transparent;
+            user-select: none;
+        }
+
+        .btnPrimary {
+            background: #fff;
+            color: #111;
+        }
+
+        .btnPrimary:hover {
+            background: #f0f0f0;
+        }
+
+        .btnGhost {
+            background: rgba(255, 255, 255, .12);
+            border-color: rgba(255, 255, 255, .18);
+            color: #fff;
+        }
+
+        .btnGhost:hover {
+            background: rgba(255, 255, 255, .18);
+        }
+
+        /* ===== ROWS ===== */
+        .section {
+            padding: 18px 22px 36px;
+            background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .02));
+        }
+
+        .section h3 {
+            margin: 10px 0 12px;
+            font-size: 18px;
+            letter-spacing: .2px;
+        }
+
+        .row {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 6px;
+            scroll-snap-type: x mandatory;
+        }
+
+        .row::-webkit-scrollbar {
+            height: 8px;
+        }
+
+        .row::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, .12);
+            border-radius: 999px;
+        }
+
+        .row::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, .05);
+            border-radius: 999px;
+        }
+
+        .card {
+            position: relative;
+            width: 160px;
+            height: 230px;
+            flex: 0 0 auto;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #111;
+            box-shadow: 0 18px 30px rgba(0, 0, 0, .35);
+            scroll-snap-align: start;
+            transform: translateZ(0);
+            transition: transform .25s ease;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform .35s ease, filter .35s ease;
+            filter: saturate(1.05) contrast(1.05);
+        }
+
+        /* hover Netflix-ish */
+        .card:hover {
+            transform: scale(1.08);
+            z-index: 10;
+        }
+
+        .card:hover img {
+            transform: scale(1.12);
+            filter: saturate(1.2) contrast(1.15);
+        }
+
+        .overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, .92), rgba(0, 0, 0, .1) 60%, transparent);
+            opacity: 0;
+            transition: opacity .25s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 10px;
+            gap: 8px;
+        }
+
+        .card:hover .overlay {
+            opacity: 1;
+        }
+
+        .title {
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: .2px;
+            text-shadow: 0 8px 18px rgba(0, 0, 0, .5);
+        }
+
+        .mini {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, .8);
+            font-size: 12px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 10px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, .12);
+            border: 1px solid rgba(255, 255, 255, .18);
+            width: max-content;
+            font-weight: 700;
+        }
+
+        /* responsive */
+        @media (max-width:520px) {
+            .wrap {
+                width: min(460px, 92vw);
+            }
+
+            .search {
+                display: none;
+            }
+
+            .card {
+                width: 140px;
+                height: 205px;
+            }
+
+            .hero {
+                min-height: 52vh;
+            }
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            position: fixed;
+            inset: 0;
+            z-index: 200;
+            display: none;
+        }
+
+        .modal.open {
+            display: block;
+        }
+
+        .modalBackdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, .68);
+            backdrop-filter: blur(3px);
+        }
+
+        .modalCard {
+            position: relative;
+            width: min(880px, 92vw);
+            margin: 7vh auto 0;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #141414;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, .6);
+            border: 1px solid rgba(255, 255, 255, .08);
+            animation: pop .18s ease-out;
+        }
+
+        @keyframes pop {
+            from {
+                transform: translateY(10px) scale(.98);
+                opacity: .6;
+            }
+
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+
+        .modalClose {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 5;
+            width: 40px;
+            height: 40px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .12);
+            background: rgba(0, 0, 0, .55);
+            color: #fff;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .modalClose:hover {
+            background: rgba(255, 255, 255, .12);
+        }
+
+        .modalHero {
+            position: relative;
+            height: min(42vh, 360px);
+            background: #000;
+        }
+
+        .modalHero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: saturate(1.05) contrast(1.05);
+        }
+
+        .modalHeroShade {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(20, 20, 20, 1), rgba(20, 20, 20, .35), rgba(0, 0, 0, .15));
+        }
+
+        .modalBody {
+            padding: 16px 18px 18px;
+        }
+
+        .modalBody h2 {
+            margin: 0 0 6px;
+            font-size: 22px;
+        }
+
+        .modalBody p {
+            margin: 0 0 14px;
+            color: rgba(255, 255, 255, .82);
+            line-height: 1.5;
+            font-size: 14.5px;
+            max-width: none;
+        }
+
+        .modalActions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="nav">
+        <div class="brand">
+            <div class="logo">NETFLIX</div>
+            <nav class="navlinks">
+                <a href="#">Home</a>
+                <a href="#">Series</a>
+                <a href="#">Movies</a>
+                <a href="#">My List</a>
+            </nav>
+        </div>
+
+        <div class="search">
+            <input type="text" placeholder="Search title..." />
+        </div>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="heroContent">
+            <div class="heroTag">🎬 Rangkuman Cerita Kita</div>
+            <h2 class="heroTitle">Best Moments: Fayri</h2>
+            <p class="heroDesc">
+                Kumpulan-kumpulan episode kecil selama iniii .
+                Klik posternya buat buka ceritanya 💌
+            </p>
+            <div class="heroActions">
+                <a class="btn btnPrimary" href="M/M1.html">▶ Play</a>
+                <a class="btn btnGhost" href="#list">+ My List</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROW 1 -->
+    <section class="section" id="list">
+        <h3>Rangkuman Cerita Kita</h3>
+        <div class="row">
+
+            <a class="card" href="M/M1.html" data-title="About You"
+                data-desc="It's rare to find someone who listens to your chaotic thoughts ☺️ and still looks at you like 
+                you're the best thing that ever happened to them 😗. Thank you for being my peace in a world full of noise🥰🥰. 
+                I don't just love you for who you are, but for who I am when I'm with you. You're my favorite person, 
+                my safe space, and my greatest adventure wrapped in one💖💖." data-img="img/r1.jpeg">
+                <img src="img/r1.jpeg" alt="About You">
+                <div class="overlay">
+                    <div class="title">About You</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M2.html" data-title="A Perfect Fit"
+                data-desc="Kita mungkin bukan dua orang yang sama. 
+                Sifat kita beda, kebiasaan kita juga beda. Tapi anehnya, perbedaan itu kadang bikin kita belajar dan
+                memperkaya wawasan gituu😆😁 aku sukak kamu ngajarin hal-hal baru yang aku gak tau sebelumnya
+                ngenalin aku ke dunia kamu, dan kamu juga suka belajar hal-hal baru dari aku.
+                Kita pas, tanpa perlu dipaksa😬😬" data-img="img/r2.jpeg">
+                <img src="img/r2.jpeg" alt="A Perfect Fit">
+                <div class="overlay">
+                    <div class="title">A Perfect Fit</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M3.html" data-title="7655 days"
+                data-desc="7655 hari yang lalu, dunia kedatangan bayi yang berisik pake bgt🫣🤭. 
+                Siapa sangka bayi berisik itu jadi cowok gwaaa 🥴😲😬
+                Selamat 7655 hari, Sayang💗! Terima kasih sudah melewati masa puber, 
+                masa alay, dan segala drama kehidupan sampai akhirnya jadi versi kamu yang sekarang.
+                Tugas kamu di 7000 hari ke depan gampang kok: Tetap sehat, tetap bahagia, 
+                dan tetap sayang sama aku. Awas kalau nggak! 🔫❤️"" data-img="img/r3.jpeg">
+                <img src="img/r3.jpeg" alt="7655 days">
+                <div class="overlay">
+                    <div class="title">7655 days</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M4.html" data-title="Dear Rino"
+                data-desc="Dear Rino, I'm writing this letter to you because I want you to know how much you mean to me 🥺☺️
+                 You've been my constant companion through all the ups and downs of life🥰🥰, 
+                 and I can't imagine my world without you hehehe . You make me laugh🤣, you make me smile😁, 
+                 and you make me feel loved in a way that no one else ever has💖.
+                 Thank you for being the best part of my life❤️" data-img="img/r4.jpeg">
+                <img src="img/r4.jpeg" alt="Dear Rino">
+                <div class="overlay">
+                    <div class="title">Dear Rino</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M5.html" data-title="Me and You" 
+                data-desc="sebenere kita lucu lohh tau gak sih elukh.. lama hubungan e awk e lo gabikin kita bosen leee
+                gatau nek km🫢.. dann ini lah bbrp foto kita pas bareng-bareng😉😉" 
+                data-img="img/r5.jpeg"
+                data-pos="center 30%">
+                <img src="img/r5.jpeg" alt="Me and You">
+                <div class="overlay">
+                    <div class="title">Me and You</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M6.html" data-title="Birthday Gift"
+                data-desc="jadiii karna aku suka banget DIY .. most of all hadiah hadiah yang takasi adalah
+                buatan tangan gwehh.. yaa smoga kamu liat effortnyaaaa sihhh 🤭🤭🤭" 
+                data-img="img/r6.jpeg"
+                data-pos="center 80%">
+                <img src="img/r6.jpeg" alt="Birthday Gift">
+                <div class="overlay">
+                    <div class="title">Birthday Gift</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M7.html" data-title="Our Time"
+                data-desc="nahh inii waktu kita bareng-barenggg.. kamu hepi gak sama aku ? 🤭🤭🤭 " 
+                data-img="img/r7.jpeg">
+                <img src="img/r7.jpeg" alt="Our Time">
+                <div class="overlay">
+                    <div class="title">Our Time</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M8.html" data-title="Memory" 
+            data-desc="saking lamanyaaaa kita, sampekk banyak banget momen-momen berharga yang kita laluin....
+            memori inii itu hint buat aku, biar ak selalu inget sm kamu 🤭🤭🤭 memori nya ga melulu
+            barang mewah, fine dining.. se simpel kamu nurunin step motor sm selalu makein helm aja udah hepi bangetttt 😻😻😻"
+                data-img="img/r8.jpeg"
+                data-pos="center 60%">
+                <img src="img/r8.jpeg" alt="Memory">
+                <div class="overlay">
+                    <div class="title">Memory</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M9.html" data-title="Januari" 
+            data-desc="menurutku bulan ini itu biasa aja gada yang spesial.. tp karna ini bulan lahirmu jd feelnya beda aja sih 🫶🫶
+            tak kasi tau ya jadwalku.. tanggal 1-4 mikir konsep kadomuuuu🤭🤭, tgl 5-6 nyiapin bahan-bahannyaaa, terus eksekusi kadonya
+            tanggal 7-9 biar pas tanggal 10 januari kamu dapet kadonyaa hehehehehhe 🎁🎁.. "
+                data-img="img/r9.jpeg"
+                data-pos="center 35%">
+                <img src="img/r9.jpeg" alt="Januari">
+                <div class="overlay">
+                    <div class="title">Januari</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+            <a class="card" href="M/M10.html" data-title="Miracle"
+                data-desc="sebenernya ketemu kamu itu keajaiban see soale lo story e kita gara gara TUKERAN PACAR 
+                ngakak banget anjjrrr.. kejadian tak terdugaaa tp gara gara itu
+                kita bisa deket sihh HAHAHA .. masio ak jd pilihan terakhir? ato bahkan bukan pilihanmu ? " 
+                data-img="img/r10.jpeg"
+                data-pos="center 55%">
+                <img src="img/r10.jpeg" alt="Miracle">
+                <div class="overlay">
+                    <div class="title">Miracle</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+            <a class="card" href="M/M11.html" data-title="Good Boy"
+                data-desc="aku selalu mikir kamu beda dri cowok cowok yang lain
+                dan yap emang bedaaa sihh.. buktinya kita minim banget bertengkarr
+                ada see masalah sepele sepele dowankk hehehe.. hepi poll nemu cowok kek kamu
+                udh gak rokokan yekan.. lop u 🤩😍" data-img="img/r11.jpeg">
+                <img src="img/r11.jpeg" alt="Good Boy">
+                <div class="overlay">
+                    <div class="title">Good Boy</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+            <a class="card" href="M/M12.html" data-title="Be With You"
+                data-desc="bisa bareng bareng sama kamu itu sesuatu bgt🫣🤭..
+                " data-img="img/r12.jpeg"
+                data-pos="center 20%">
+                <img src="img/r12.jpeg" alt="Be With You">
+                <div class="overlay">
+                    <div class="title">Be With You</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+            <a class="card" href="M/M13.html" data-title="Happy Day"
+                data-desc="tiap hari aku tu hampir hepi terusss... kamu selalu tanggung jawab
+                atas moodku.. kamu mau usaha nenangin aku kalo aku lg ada masalah
+                effortmu beliin aku tricoo huhu i like that 🍦🍦" data-img="img/r13.jpeg">
+                <img src="img/r13.jpeg" alt="Happy Day">
+                <div class="overlay">
+                    <div class="title">Happy Day</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+            <a class="card" href="M/M14.html" data-title="A Day with You"
+                data-desc="1 hari full kita bareng bareng tuh kerasa sempurna bangetttt
+                kadang kita up and down.. kadang kamu 100 aku 0, kadang juga kita sama sama 100...
+                its okee itu normal dan makasi udah saling nrima dan belajar cara ngadepin mood masing masing 🤗🤗🤗
+                " data-img="img/r14.jpeg"
+                data-pos="center 65%">
+                <img src="img/r14.jpeg" alt="A Day with You">
+                <div class="overlay">
+                    <div class="title">A Day with You</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M15.html" data-title="Cinta Monyet"
+                data-desc="Episode pertama yang bikin semuanya mulai ituu ya dari sini..
+                persahabatan yang rusak gara gara cinta cintaan ituuu... tp untungnyaa
+                kita survive bangett... gak langsung cinlok HAHAHA... "data-img="img/r15.jpeg">
+                <img src="img/r15.jpeg" alt="Cinta Monyet">
+                <div class="overlay">
+                    <div class="title">Cinta Monyet</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M16.html" data-title="im-Perfect"
+                data-desc="kata kamu gaada manusia yang sempurna.. kamu maklumin apapun yang terjadi di 
+                akuu dan aku belajar buat maklumin apapunn.. tp plis sayang jangan bohongin aku yahh ☹️🥲" 
+                data-img="img/r16.jpeg">
+                <img src="img/r16.jpeg" alt="im-Perfect">
+                <div class="overlay">
+                    <div class="title">im-Perfect</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M17.html" data-title="Good Love"
+                data-desc="menurutku kamu itu cinta terbaik ku sihh.... " data-img="img/r17.jpeg">
+                <img src="img/r17.jpeg" alt="Good Love">
+                <div class="overlay">
+                    <div class="title">Good Love</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M18.html" data-title="love your enemy"
+                data-desc="ELUKH ITU MY LOVE MY ENEMY HAHAHAHA 😈🥴🤭 " 
+                data-img="img/r18.jpeg"
+                data-pos="center 45%">
+                <img src="img/r18.jpeg" alt="love your enemy">
+                <div class="overlay">
+                    <div class="title">love your enemy</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M19.html" data-title="Bucin" 
+            data-desc="sebener e kata tmn tmnku aku bucin banget sih sm kamu HAHAHA 🤭🤭🤭
+            padahal yang tak lakuin itu cuman bikin bikin diy aja sm ngluarin kreativitas hehehehhehheh"
+                data-img="img/r19.jpeg">
+                <img src="img/r19.jpeg" alt="Bucin">
+                <div class="overlay">
+                    <div class="title">Bucin</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M20.html" data-title="A Star Is Born"
+                data-desc="waktu pertama kali ak tau kamu anak bandd, aku udh mikir gini : gila sih ni anak
+                pasti gede ntarr, tau ga kenapa? soalnya kamu tuh selalu buat peluang 
+                buat dirimu.. kayak coba ngeband ikut tmn tmn.. udh punya cita cita bikin studio
+                itu kek wah bangett huhuhu.. walaupun ak gatau musik i hope bisa membersamai kamu 🫂🫂 " data-img="img/r20.jpeg">
+                <img src="img/r20.jpeg" alt="A Start Is Born">
+                <div class="overlay">
+                    <div class="title">A Start Is Born</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+            <a class="card" href="M/M21.html" data-title="Ada Cinta di SMP"
+                data-desc="kita emang ketemu waktu smp.. semua orang bilang kita gaakan lama
+                and look where we are now 😋😋 " 
+                data-img="img/r21.jpeg"
+                data-pos="center 40%">
+                <img src="img/r21.jpeg" alt="Ada Cinta di SMP">
+                <div class="overlay">
+                    <div class="title">Ada Cinta di SMP</div>
+                    <div class="mini"><span class="pill">▶ Play</span><span>HD</span></div>
+                </div>
+            </a>
+
+
+        </div>
+    </section>
+
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modalBackdrop" data-close></div>
+
+        <div class="modalCard" role="dialog" aria-modal="true" aria-label="Detail">
+            <button class="modalClose" data-close aria-label="Back">✕</button>
+
+            <div class="modalHero">
+                <img id="modalImg" src="" alt="">
+                <div class="modalHeroShade"></div>
+            </div>
+
+            <div class="modalBody">
+                <h2 id="modalTitle">Title</h2>
+                <p id="modalDesc">Deskripsi</p>
+
+                <div class="modalActions">
+                    <a class="btn btnPrimary" id="modalGo" href="#" target="_self">▶ Buka Cerita</a>
+                    <button class="btn btnGhost" data-close>Back</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('modal');
+        const modalImg = document.getElementById('modalImg');
+        const modalTitle = document.getElementById('modalTitle');
+        const modalDesc = document.getElementById('modalDesc');
+        const modalGo = document.getElementById('modalGo');
+
+        function openModal({ title, desc, img, href, pos }) {
+            modal.classList.add('open');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+
+            modalTitle.textContent = title || 'Title';
+            modalDesc.textContent = desc || '';
+            modalImg.src = img || '';
+            modalImg.alt = title || 'Poster';
+            modalGo.href = href || '#';
+            modalImg.style.objectPosition = pos || 'center';
+
+        }
+
+        function closeModal() {
+            modal.classList.remove('open');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        // buka modal dari semua .card dan juga tombol heroPlay (yang punya data-*)
+        document.addEventListener('click', (e) => {
+            const trigger = e.target.closest('a[data-title][data-img]');
+            if (!trigger) return;
+
+            e.preventDefault(); // jangan pindah halaman
+            openModal({
+                title: trigger.dataset.title,
+                desc: trigger.dataset.desc,
+                img: trigger.dataset.img,
+                href: trigger.getAttribute('href'),
+                pos : trigger.dataset.pos
+            });
+        });
+
+        // tutup modal: klik backdrop / tombol close
+        modal.addEventListener('click', (e) => {
+            if (e.target.hasAttribute('data-close')) closeModal();
+        });
+
+        // ESC untuk close
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('open')) closeModal();
+        });
+    </script>
+
+</body>
+
+</html>

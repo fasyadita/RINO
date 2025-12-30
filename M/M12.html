@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ABOUT YOU</title>
+
+    <style>
+        html,
+        body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #111;
+            font-family: Georgia, serif;
+        }
+
+        /* BACK BUTTON */
+        .back {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 50;
+            color: #fff;
+            text-decoration: none;
+            font-size: 18px;
+            padding: 8px 14px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, .5);
+            border: 1px solid rgba(255, 255, 255, .2);
+        }
+
+        /* CANVAS */
+        .canvas {
+            position: absolute;
+            width: 1340px;
+            height: 850px;
+            display: flex;
+            padding: 60px;
+            gap: 120px;
+            transform-origin: top left;
+        }
+
+        /* FOTO AREA */
+        .photos {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            margin-left: 40px;
+            margin-top: 60px;
+        }
+
+        /* FOTO STYLE */
+        .photo {
+            position: absolute;
+            width: 850px;
+            object-fit: cover;
+            background: #fff;
+            padding: 10px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, .5);
+            border-radius: 6px;
+        }
+
+        /* POSISI FOTO (acak estetik) */
+        .p1 {
+            top: 10px;
+            left:10px; 
+            transform:rotate(-3deg);
+        }
+
+        /* CAPTION AREA */
+        .caption {
+            width: 45%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            color: #eee;
+        }
+
+        .caption h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+        }
+
+        .caption p {
+            font-size: 18px;
+            line-height: 1.6;
+            max-width: 420px;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="../index.html" class="back">← Back</a>
+
+    <div class="canvas">
+        <!-- FOTO -->
+        <div class="photos">
+            <img src="../img/M12.png" class="photo p1">
+        </div>
+
+        <!-- CAPTION -->
+        <div class="caption">
+            <h1>PART 12</h1>
+            <p>
+                pas ak nonton filmnya.. aku nemu kata kata yang pas banget buat aku bilang 
+                ke ke kamu hehe 🤞🤞🤞🤞 <br>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function scaleCanvas() {
+            const c = document.querySelector('.canvas');
+            const scale = Math.min(
+                window.innerWidth / 1340,
+                window.innerHeight / 850
+            );
+            c.style.transform = `scale(${scale})`;
+        }
+        window.addEventListener('resize', scaleCanvas);
+        scaleCanvas();
+    </script>
+</body>
+
+</html>
